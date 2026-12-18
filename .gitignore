@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Datasets and generated outputs
+datasets/
+outputs/
+baseline_test_images.txt
+
+# Model checkpoints
+*.pth
+*.pt
+
+# Local configuration
+.env
