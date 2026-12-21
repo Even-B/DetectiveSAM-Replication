@@ -5,7 +5,7 @@ import shutil
 # Original dataset
 input_root = Path("datasets/cocoglide")
 
-# New dataset with matching filenames
+# Folder where the renamed datasets with matching filenames is placed
 output_root = Path("datasets/cocoglide_renamed")
 
 source_dir = input_root / "source"
@@ -16,7 +16,7 @@ mask_dir = input_root / "mask"
 for folder in ["source", "target", "mask"]:
     (output_root / folder).mkdir(parents=True, exist_ok=True)
 
-
+# Extract the matching COCO image ID
 def extract_id(filename):
     """Extract COCO image ID from filename."""
     match = re.search(r"_(\d+)(?:_up|_mask)?$", Path(filename).stem)
