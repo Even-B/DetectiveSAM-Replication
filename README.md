@@ -123,11 +123,15 @@ DetectiveSAM/datasets/cocoglide/
 ├── fake/   # e.g. glide_inpainting_val2017_100582_up.png
 └── mask/     # e.g. dining table_100582_mask.png
 ```
+
+MagicBrush is done automatically
+
 Preparation script will copy the images to `DetectiveSAM/datasets/cocoglide_renamed/`, match them using their shared numeric COCO ID, rename the images to match the naming of the real images. The folders will be renamed to work with DetectiveSAM. Matching name is required, and real, fake and mask, needs to be source, target and mask.
 
 # One-command reproduction
 ```bash
 cd DetectiveSAM-Replication/
+chmod +x run_robustness.sh
 chmod +x run.sh
 ./run.sh
 ```
