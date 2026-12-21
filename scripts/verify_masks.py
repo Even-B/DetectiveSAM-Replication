@@ -5,12 +5,15 @@ import numpy as np
 
 from detectivesam_inference.dataset import create_combined_mask
 
+# Locates the mask directory
 mask_dir = Path("datasets/cocoglide_renamed/mask")
 
+# Initilizes the values as unmodified
 total = 0
 matching = 0
 different = 0
 
+# For loop through all the mask, compares if both methods counts the same pixels in the same masks as being edited
 for mask_path in sorted(mask_dir.glob("*.png")):
 
     # DetectiveSAM preprocessing
@@ -38,6 +41,7 @@ for mask_path in sorted(mask_dir.glob("*.png")):
         different += 1
         print(f"Different mask: {mask_path.name}")
 
+# Prints out the trduly og the comparrisons
 print()
 print(f"Total masks: {total}")
 print(f"Matching masks: {matching}")
