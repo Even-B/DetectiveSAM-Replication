@@ -8,9 +8,10 @@ from sklearn.model_selection import train_test_split
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
-
+# Path to the images that have been renamed to work with DetectiveSAM
 DATASET = Path("datasets/cocoglide_renamed")
-RANDOM_STATES = [42, 123, 2026]
+
+RANDOM_STATES = [42, 64, 123, 256, 2026]
 SPLIT_SEED = 42
 
 
@@ -180,7 +181,7 @@ def main():
     # Run baseline with different random seeds
     for seed in RANDOM_STATES:
 
-        print(f"\nRunning experiment with seed {seed}")
+        print(f"\nRunning experiment with seed: {seed}")
 
         # Sample different training pixels
         X_train, y_train = prepare_training_data(
